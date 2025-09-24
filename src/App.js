@@ -99,46 +99,35 @@ function App() {
           {loading && <p>Loading patients...</p>}
           {error && <p style={{ color: "red" }}>{error}</p>}
 
-          {/* Patient Grid */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "15px" }}>
-            {filteredPatients.map(patient => (
-              <div key={patient.id} style={{ border: "1px solid #ccc", padding: "10px", borderRadius: "5px" }}>
-                <h3>{patient.name}</h3>
-                <p>Age: {patient.age}</p>
-                <p>Contact: {patient.contact}</p>
-                <button onClick={() => setSelectedPatient(patient)}>View Details</button>
-              </div>
-            ))}
-          </div>
 
-          {/* Modal */}
-          {selectedPatient && (
-            <div
-              onClick={() => setSelectedPatient(null)}
-              style={{
-                position: "fixed",
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                backgroundColor: "rgba(0,0,0,0.5)",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center"
-              }}
-            >
-              <div
-                onClick={e => e.stopPropagation()}
-                style={{ backgroundColor: "#fff", padding: "20px", borderRadius: "5px", width: "300px" }}
-              >
-                <h3>{selectedPatient.name}</h3>
-                <p>Age: {selectedPatient.age}</p>
-                <p>Contact: {selectedPatient.contact}</p>
-                <p>Medical History: {selectedPatient.history}</p>
-                <button onClick={() => setSelectedPatient(null)} style={{ marginTop: "10px" }}>Close</button>
-              </div>
-            </div>
-          )}
+<div className="patient-grid">
+  {filteredPatients.map(p => (
+    <div key={p.id} className="patient-card">
+      <h3>{p.name}</h3>
+      <p>Age: {p.age}</p>
+      <p>Contact: {p.contact}</p>
+      <button onClick={() => setSelectedPatient(p)}>View Details</button>
+    </div>
+  ))}
+</div>
+
+{selectedPatient && (
+  <div className="modal-overlay" onClick={() => setSelectedPatient(null)}>
+    <div className="modal-content" onClick={e => e.stopPropagation()}>
+      <h3>{selectedPatient.name}</h3>
+      <p>Age: {selectedPatient.age}</p>
+      <p>Contact: {selectedPatient.contact}</p>
+      <p>Medical History: {selectedPatient.history}</p>
+      <button onClick={() => setSelectedPatient(null)}>Close</button>
+    </div>
+  </div>
+)}
+
+
+
+
+
+          
         </div>
       )}
     </div>
